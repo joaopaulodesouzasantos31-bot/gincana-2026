@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gincana ETC & LOLEK 2026</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">🏆 Gincana ETC & LOLEK 2026</h1>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <ul class="tabs">
+                    <li><button class="tab-btn active" data-tab="dashboard">Dashboard</button></li>
+                    <li><button class="tab-btn" data-tab="equipes">Equipes</button></li>
+                    <li><button class="tab-btn" data-tab="pontuacao">Pontuação</button></li>
+                    <li><button class="tab-btn" data-tab="futsal">Futsal</button></li>
+                    <li><button class="tab-btn" data-tab="artilharia">Artilharia</button></li>
+                    <li><button class="tab-btn" data-tab="cartoes">Cartões</button></li>
+                    <li><button class="tab-btn" data-tab="sorteio">Sorteio</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="tab-content active">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+                <article class="card ranking-card">
+                    <h3>Ranking Geral</h3>
+                    <ol id="ranking-list">
+                        <li><span class="team-name">Itália</span><span class="score">0 pts</span></li>
+                        <li><span class="team-name">França</span><span class="score">0 pts</span></li>
+                        <li><span class="team-name">Polônia</span><span class="score">0 pts</span></li>
+                        <li><span class="team-name">Espanha</span><span class="score">0 pts</span></li>
+                    </ol>
+                </article>
+                <article class="card score-card">
+                    <h3>Pontuação Atual</h3>
+                    <div id="score-summary">
+                        <p>Itália: <span id="score-italia">0</span></p>
+                        <p>França: <span id="score-franca">0</span></p>
+                        <p>Polônia: <span id="score-polonia">0</span></p>
+                        <p>Espanha: <span id="score-espanha">0</span></p>
+                    </div>
+                </article>
+                <article class="card activities-card">
+                    <h3>Próximas Atividades</h3>
+                    <ul id="activities-list">
+                        <li>Abertura da Gincana</li>
+                        <li>Primeira rodada do Futsal</li>
+                        <li>Sorteio de participantes</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- EQUIPES -->
+        <section id="equipes" class="tab-content">
+            <h2>Equipes</h2>
+            <div class="teams-grid">
+                <article class="team-card" data-team="italia">
+                    <h3>🇮🇹 Itália</h3>
+                    <p class="team-info">Capitão: <span id="cap-italia">A definir</span></p>
+                    <button class="btn btn-primary open-team" data-team="italia">Ver elenco</button>
+                </article>
+                <article class="team-card" data-team="franca">
+                    <h3>🇫🇷 França</h3>
+                    <p class="team-info">Capitão: <span id="cap-franca">A definir</span></p>
+                    <button class="btn btn-primary open-team" data-team="franca">Ver elenco</button>
+                </article>
+                <article class="team-card" data-team="polonia">
+                    <h3>🇵🇱 Polônia</h3>
+                    <p class="team-info">Capitão: <span id="cap-polonia">A definir</span></p>
+                    <button class="btn btn-primary open-team" data-team="polonia">Ver elenco</button>
+                </article>
+                <article class="team-card" data-team="espanha">
+                    <h3>🇪🇸 Espanha</h3>
+                    <p class="team-info">Capitão: <span id="cap-espanha">A definir</span></p>
+                    <button class="btn btn-primary open-team" data-team="espanha">Ver elenco</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- PONTUAÇÃO -->
+        <section id="pontuacao" class="tab-content">
+            <h2>Painel de Controle de Pontuação</h2>
+            <div class="card">
+                <form id="score-form">
+                    <div class="form-row">
+                        <label for="score-team">Equipe</label>
+                        <select id="score-team" name="score-team" required>
+                            <option value="">Selecione</option>
+                            <option value="italia">Itália</option>
+                            <option value="franca">França</option>
+                            <option value="polonia">Polônia</option>
+                            <option value="espanha">Espanha</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="score-points">Pontos</label>
+                        <input type="number" id="score-points" name="score-points" min="0" max="100" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="score-reason">Motivo</label>
+                        <input type="text" id="score-reason" name="score-reason" placeholder="Ex: Gincana da cadeia, prova de dança..." required>
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-success">Adicionar Pontos</button>
+                        <button type="button" id="reset-scores" class="btn btn-danger">Zerar Pontuação</button>
+                    </div>
+                </form>
+                <h3>Histórico de Pontuação</h3>
+                <table id="score-history" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Equipe</th>
+                            <th>Pontos</th>
+                            <th>Motivo</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FUTSAL -->
+        <section id="futsal" class="tab-content">
+            <h2>Sistema de Futsal</h2>
+            <div class="card matches-card">
+                <h3>Placar ao Vivo</h3>
+                <div id="live-match">
+                    <p>Selecione uma partida para acompanhar o placar.</p>
+                </div>
+            </div>
+            <div class="card">
+                <form id="match-form">
+                    <div class="form-row">
+                        <label for="match-team-a">Time A</label>
+                        <select id="match-team-a" name="match-team-a" required>
+                            <option value="">Selecione</option>
+                            <option value="italia">Itália</option>
+                            <option value="franca">França</option>
+                            <option value="polonia">Polônia</option>
+                            <option value="espanha">Espanha</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="match-team-b">Time B</label>
+                        <select id="match-team-b" name="match-team-b" required>
+                            <option value="">Selecione</option>
+                            <option value="italia">Itália</option>
+                            <option value="franca">França</option>
+                            <option value="polonia">Polônia</option>
+                            <option value="espanha">Espanha</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-primary">Criar Partida</button>
+                    </div>
+                </form>
+                <h3>Partidas</h3>
+                <div id="matches-list"></div>
+            </div>
+        </section>
+
+        <!-- ARTILHARIA -->
+        <section id="artilharia" class="tab-content">
+            <h2>Ranking de Artilharia</h2>
+            <div class="card">
+                <form id="goal-form">
+                    <div class="form-row">
+                        <label for="goal-player">Jogador</label>
+                        <select id="goal-player" name="goal-player" required>
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="goal-quantity">Gols</label>
+                        <input type="number" id="goal-quantity" name="goal-quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-success">Registrar Gol</button>
+                    </div>
+                </form>
+                <h3>Top Goleadores</h3>
+                <table id="top-scorers" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Posição</th>
+                            <th>Jogador</th>
+                            <th>Equipe</th>
+                            <th>Gols</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CARTÕES -->
+        <section id="cartoes" class="tab-content">
+            <h2>Sistema de Cartões Disciplinares</h2>
+            <div class="card">
+                <form id="card-form">
+                    <div class="form-row">
+                        <label for="card-player">Jogador</label>
+                        <select id="card-player" name="card-player" required>
+                            <option value="">Selecione</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="card-type">Cartão</label>
+                        <select id="card-type" name="card-type" required>
+                            <option value="">Selecione</option>
+                            <option value="amarelo">Amarelo</option>
+                            <option value="vermelho">Vermelho</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="card-reason">Motivo</label>
+                        <input type="text" id="card-reason" name="card-reason" required>
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-warning">Aplicar Cartão</button>
+                    </div>
+                </form>
+                <h3>Cartões Aplicados</h3>
+                <table id="cards-list" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Jogador</th>
+                            <th>Equipe</th>
+                            <th>Cartão</th>
+                            <th>Motivo</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SORTEIO -->
+        <section id="sorteio" class="tab-content">
+            <h2>Grande Sorteio</h2>
+            <div class="card">
+                <p>Sorteio com 68 participantes inscritos.</p>
+                <form id="raffle-form">
+                    <div class="form-row">
+                        <label for="raffle-participants">Participantes (um por linha)</label>
+                        <textarea id="raffle-participants" name="raffle-participants" rows="10" placeholder="Digite ou importe os 68 nomes..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <button type="button" id="load-default-participants" class="btn btn-secondary">Carregar 68 padrão</button>
+                        <button type="button" id="clear-participants" class="btn btn-danger">Limpar</button>
+                    </div>
+                    <div class="form-row">
+                        <label for="winners-count">Quantidade de ganhadores</label>
+                        <input type="number" id="winners-count" name="winners-count" min="1" max="68" value="1">
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-success btn-large">🎲 Realizar Sorteio</button>
+                    </div>
+                </form>
+                <div id="raffle-result" class="raffle-result"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Gincana ETC & LOLEK. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL: ELENCO DA EQUIPE -->
+    <div id="team-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="team-modal-title">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Fechar">&times;</button>
+            <h2 id="team-modal-title">Elenco</h2>
+            <div id="team-modal-body"></div>
+            <div class="modal-actions">
+                <button class="btn btn-primary add-player-btn">Adicionar Jogador</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: FORMULÁRIO DE JOGADOR -->
+    <div id="player-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Fechar">&times;</button>
+            <h2 id="player-modal-title">Adicionar Jogador</h2>
+            <form id="player-form">
+                <input type="hidden" id="player-team" name="player-team">
+                <div class="form-row">
+                    <label for="player-name">Nome</label>
+                    <input type="text" id="player-name" name="player-name" required>
+                </div>
+                <div class="form-row">
+                    <label for="player-number">Número</label>
+                    <input type="number" id="player-number" name="player-number" min="1" max="99">
+                </div>
+                <div class="form-row">
+                    <label for="player-position">Posição</label>
+                    <select id="player-position" name="player-position">
+                        <option value="">Selecione</option>
+                        <option value="goleiro">Goleiro</option>
+                        <option value="fixo">Fixo</option>
+                        <option value="ala">Ala</option>
+                        <option value="pivo">Pivô</option>
+                        <option value="jogador">Jogador</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
